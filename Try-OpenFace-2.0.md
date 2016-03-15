@@ -24,7 +24,7 @@
 * torch
 
 ### Dockerfile
-To make life easier, it is recommended to use docker for OpenFace. The customized Dockerfile can be found [here](https://github.com/tammyyang/simdat/blob/devel/docker/openface/cudnn/Dockerfile), the only difference is the CUDA/GPU support. Follow the [instruction of nvidia-docker](http://52.89.177.157/playground/playground/wikis/use-nvidia-docker) to launch your container with CUDA support. The following steps are based on the assumption that you use docker built from the cudnn-openface [Dockerfile](https://github.com/tammyyang/simdat/blob/devel/docker/openface/cudnn/Dockerfile).
+To make life easier, it is recommended to use docker for OpenFace. The customized Dockerfile can be found [here](https://github.com/tammyyang/simdat/blob/devel/docker/openface/cudnn/Dockerfile), the only difference is the CUDA/GPU support. Follow the [instruction of nvidia-docker](https://github.com/DT42/library/wiki/Use-CUDA-inside-docker-container) to launch your container with CUDA support. The following steps are based on the assumption that you use docker built from the cudnn-openface [Dockerfile](https://github.com/tammyyang/simdat/blob/devel/docker/openface/cudnn/Dockerfile).
 
 ### Setup
 Some steps are required before using simdat and openface. 
