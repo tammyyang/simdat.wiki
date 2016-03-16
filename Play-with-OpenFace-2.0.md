@@ -77,3 +77,29 @@ mf = ml.run(res['data'], res['target'])
 
 ```
 The model will be saved to **'SVC.pkl'**, use `simdat.core.ml.test` or `simdat.core.ml.predict` to validate or to predict. More examples see `simdat/examples/openface_demo.py`
+
+### Step-by-step introduction
+
+#### Calculate representations
+
+Store your face images by categories
+```
+root@XX:/www/database# ls   
+001  002
+```
+
+Execute the demo script to calculate representations and generate db
+```
+root@XX:/www/database#python openface_demo.py -a reps
+Processing /www/database/001/A758POL02-02_1448618921829_432601_ver1.0.jpg
+Processing /www/database/001/600_phpENf47R.jpg
+Processing /www/database/001/C1431415478650.jpg
+...
+```
+
+Copy dbs to a good place so the demo script can find them during training and testing
+```
+root@XX:/www/database#cp result.json /www/database/db
+```
+
+
