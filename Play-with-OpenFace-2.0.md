@@ -82,7 +82,7 @@ The model will be saved to **'SVC.pkl'**, use `simdat.core.ml.test` or `simdat.c
 
 #### Calculate representations
 
-Store your face images by categories
+Store your face images (for both training and testing) by categories
 ```
 root@XX:/www/database# ls   
 001  002
@@ -102,4 +102,88 @@ Copy dbs to a good place so the demo script can find them during training and te
 root@XX:/www/database#cp result.json /www/database/db
 ```
 
+#### Training
 
+Go to the directory with all training images you are going to use.
+```
+root@XX:/www/database/training# ls   
+001  002
+```
+
+Make sure the representations are generated before and the db files are copied to `/www/database/db`. Execute the demo script to train.
+```
+root@XX:/www/database/training#python openface_demo.py -a train --dbpath="/www/database/db"
+[TOOLS] DataFrame is written to ./picked_rep.json
+Map of target - int is written to ./mapping.json
+[ML] GridSearchCV for: [{'kernel': ['rbf'], 'C': [0.1, 1, 10, 100, 1000], 'gamma': [0.0001, 0.0005, 0.001, 0.005, 0.01, 0.1]}]
+0.42888 seconds to find best parameters - train
+[ML] Best parameters are: {'kernel': 'rbf', 'C': 1, 'gamma': 0.1}
+             precision    recall  f1-score   support
+
+          0       0.95      0.91      0.93        22
+          1       0.93      0.96      0.95        27
+
+avg / total       0.94      0.94      0.94        49
+
+[ML] Accuracy: 0.93878 (+/- 0.07070)
+[ML] Re-fit model with the full dataset
+[ML] Model is saved to ./SVC.pkl
+```
+
+simdat.core.ml will split the data into a training set (70%) and a validation set (30%) automatically. After finding the best parameters using both the training and validation sets with **GridSearchCV**, the whole set of data is used to re-train the model with the best parameters.
+
+mapping.json stores a dictionary of true label used during training vs class fetched from image path. To re-use the trained model, keep SVC.pkl and mapping.json to somewhere safe. You can also choose different classifiers other than SVM.SVC.
+
+#### Testing
+
+Demo.act_test will try to find all faces in one image and return the calculated  **recall** and **precision** rates. Before you start testing, again, make sure the representation db is generated for the testing images.
+
+Go to the directory with all testing images you are going to use.
+```
+root@XX:/www/database/testing# ls   
+001  002
+```
+
+Execute the demo script to test.
+```
+root@XX:/www/database/testing#python openface_demo.py -a test --dbpath="/www/database/db" --mpf='/www/database/training/mapping.json' --model-path="/www/database/training/" -p 0.3
+
+[openface_demo] Recall = 0.99
+[openface_demo] Precision = 0.97
+[openface_demo] Images with roi are saved to /www/experiments/20160316
+```
+
+#### Prediction
+
+There is no need to pre-generate facenet representation for the face images used for prediction. It assume the number of images feed into the demo script for prediction will not be large (use -a test if you have a big batch of images). 
+
+Put all face images you are going to predict in one directory.
+```
+root@XX:/www/database/prediction# ls   
+490dc1b86a952.jpg 
+5020842581465.jpg
+```
+
+Execute the demo script to predict.
+```
+root@XX:/www/database/testing#python openface_demo.py -a predict --mpf='/www/database/training/mapping.json' --model-path="/www/database/training/" --workdir='/www/database/prediction'
+
+[oftools] Calculating rep for /www/database/test/490dc1b86a952.jpg
+[oftools] Calculating rep for /www/database/test/5020842581465.jpg
+0.00025 seconds to predict 128 data entries
+[openface_demo] Parsing /www/database/test/490dc1b86a952.jpg
+2
+0.00017 seconds to predict 128 data entries
+[openface_demo] Parsing /www/database/test/5020842581465.jpg
+2
+```
+
+#### Use profiles
+
+If you follow the step-by-step instruction described above, you might see some warnings which remind you the missing profiles, such as
+```
+[Args] WARNING: File ml.json does not exist
+[Args] WARNING: File openface.json does not exist
+```
+
+These designed to further customize scikit-learn or openface. You are totally safe to ignore these warnings. simdat was designed to take care of the best default parameters used for machine learning and data analysis. However, if you are interested to make more customization, check `OFArgs` class in simdat/openface/oftools.py for setting arguments for openface and `SVMArgs` (or ${CLASSIFIER}Args for other classifier) in simdat/core/ml.py for setting arguments for scikit-learn.
