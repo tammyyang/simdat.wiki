@@ -78,7 +78,7 @@ mf = ml.run(res['data'], res['target'])
 ```
 The model will be saved to **'SVC.pkl'**, use `simdat.core.ml.test` or `simdat.core.ml.predict` to validate or to predict. More examples see `simdat/examples/openface_demo.py`
 
-### Step-by-step introduction
+### Step-by-step instruction
 
 #### Calculate representations
 
