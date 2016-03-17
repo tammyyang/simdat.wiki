@@ -178,6 +178,24 @@ root@XX:/www/database/testing#python openface_demo.py -a predict --mpf='/www/dat
 2
 ```
 
+#### Compare face images
+There are two ways to compare face images, to compare **all** images in the given directory (method 1) or to compare two images with given paths (method 2).
+
+[method 1]
+Store face images you want to compare in a directory
+```
+root@XX:/www/database/compare# ls   
+490dc1b86a952.jpg 
+5020842581465.jpg
+root@XX:/www/database/compare# python openface_demo.py -a compare_dir --workdir='/www/database/compare'
+```
+
+[method 2]
+
+```
+python openface_demo.py -a compare --img1='/www/fun_image_1.jpg' --img2='/www/fun_image_2.jpg'
+```
+
 #### Use profiles
 
 If you follow the step-by-step instruction described above, you might see some warnings which remind you the missing profiles, such as
